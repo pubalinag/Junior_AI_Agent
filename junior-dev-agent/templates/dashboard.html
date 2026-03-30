@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Website Builder — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/static/dashboard.css">
+</head>
+<body>
+
+    <!-- ── Top Bar ─────────────────────────────────────────────────────── -->
+    <header class="topbar">
+        <div class="topbar-brand">
+            <span class="topbar-icon">&#9881;</span>
+            <h1>AI Website Builder</h1>
+            <span class="topbar-badge">LIVE</span>
+        </div>
+        <div class="topbar-meta">
+            <span id="clock" class="topbar-clock"></span>
+        </div>
+    </header>
+
+    <!-- ── Main Grid ───────────────────────────────────────────────────── -->
+    <main class="dashboard-grid">
+
+        <!-- Stage Progress -->
+        <section class="card card-stages" id="stagesCard">
+            <div class="card-header">
+                <h2>Pipeline Progress</h2>
+                <span class="card-tag" id="pipelineStatus">Initializing</span>
+            </div>
+            <div class="stage-track" id="stageTrack">
+                <div class="stage-item" data-stage="CHECK">
+                    <div class="stage-dot"></div>
+                    <div class="stage-label">Check</div>
+                </div>
+                <div class="stage-connector"></div>
+                <div class="stage-item" data-stage="PROJECT">
+                    <div class="stage-dot"></div>
+                    <div class="stage-label">Project</div>
+                </div>
+                <div class="stage-connector"></div>
+                <div class="stage-item" data-stage="AI GENERATE">
+                    <div class="stage-dot"></div>
+                    <div class="stage-label">AI Generate</div>
+                </div>
+                <div class="stage-connector"></div>
+                <div class="stage-item" data-stage="WRITE FILES">
+                    <div class="stage-dot"></div>
+                    <div class="stage-label">Write Files</div>
+                </div>
+                <div class="stage-connector"></div>
+                <div class="stage-item" data-stage="DEV SERVER">
+                    <div class="stage-dot"></div>
+                    <div class="stage-label">Dev Server</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Row -->
+        <section class="stats-row">
+            <div class="stat-card" id="statFiles">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Files Generated</div>
+            </div>
+            <div class="stat-card" id="statLines">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Lines of Code</div>
+            </div>
+            <div class="stat-card" id="statEvents">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Events Received</div>
+            </div>
+            <div class="stat-card" id="statStatus">
+                <div class="stat-value status-dot-waiting">Waiting</div>
+                <div class="stat-label">Server Status</div>
+            </div>
+        </section>
+
+        <!-- Live Log Console -->
+        <section class="card card-console" id="consoleCard">
+            <div class="card-header">
+                <h2>Live Console</h2>
+                <button class="btn-clear" id="btnClear" title="Clear logs">Clear</button>
+            </div>
+            <div class="console-body" id="consoleBody">
+                <div class="console-line console-info">
+                    <span class="console-time">--:--:--</span>
+                    <span class="console-badge badge-info">SYS</span>
+                    <span>Waiting for pipeline to start...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Generated Files -->
+        <section class="card card-files" id="filesCard">
+            <div class="card-header">
+                <h2>Generated Files</h2>
+            </div>
+            <div class="files-list" id="filesList">
+                <div class="files-empty">No files generated yet</div>
+            </div>
+        </section>
+
+        <!-- Site Preview -->
+        <section class="card card-preview" id="previewCard">
+            <div class="card-header">
+                <h2>Site Preview</h2>
+                <a href="/" target="_blank" class="btn-open" id="btnOpenSite" style="display:none;">Open in New Tab</a>
+            </div>
+            <div class="preview-body" id="previewBody">
+                <div class="preview-placeholder">
+                    <div class="preview-loader"></div>
+                    <p>Waiting for site to be generated...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/dashboard/static/dashboard.js"></script>
+</body>
+</html>
